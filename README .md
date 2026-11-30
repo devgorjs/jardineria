@@ -42,16 +42,16 @@ Proyecto_Integrador_Jardineria_EA4/
 
 ## Ejecución del proyecto
 
-Para consultar la versión final, restaurar los cuatro respaldos de [EA4](04_Proyecto_Integrador/backups/) en MySQL, en el orden origen, Staging crudo, Staging y Data Mart. Los respaldos deben incluir estructura, datos, vistas y procedimientos almacenados cuando corresponda.
+Para consultar la versión final, restaurar los cuatro respaldos de EA4 en MySQL, en el orden origen, Staging crudo, Staging y Data Mart. Los respaldos deben incluir estructura, datos, vistas y procedimientos almacenados cuando corresponda.
 
-Para actualizar una instalación de EA3, ejecutar los scripts 01 al 04 de [correcciones](04_Proyecto_Integrador/01_Correcciones_EA2/) y luego el script 05 de [integración](04_Proyecto_Integrador/02_Integracion_ETL/). Después, ejecutar:
+Para actualizar una instalación de EA3, ejecutar los scripts 01 al 04 de correcciones y luego el script 05 de integración. Después, ejecutar:
 
 ```sql
 CALL jardineria_staging.sp_transformar_plata(TRUE);
 CALL jardineria_datamart.sp_cargar_oro(TRUE);
 ```
 
-Finalmente, ejecutar los dos [scripts de calidad](04_Proyecto_Integrador/03_Pruebas_Calidad_Datos/) y revisar los resultados. Generar respaldos antes de actualizar y detenerse ante cualquier error o validación no satisfactoria.
+Finalmente, ejecutar los dos scripts de calidad y revisar los resultados. Generar respaldos antes de actualizar y detenerse ante cualquier error o validación no satisfactoria.
 
 **Nota:** no volver a ejecutar el script histórico `01_Extraccion_Bronce.sql` después de la integración, pues reemplaza el procedimiento corregido. El script original del curso en `00_Base_Origen` utiliza sintaxis SQL Server; para MySQL se dispone del respaldo de origen.
 
@@ -71,8 +71,6 @@ Finalmente, ejecutar los dos [scripts de calidad](04_Proyecto_Integrador/03_Prue
 | **Comprobaciones satisfactorias** | **58/58** |
 
 Los indicadores evaluados de EA3 se mantuvieron después de las correcciones. Las comprobaciones satisfactorias no significan que el origen esté libre de problemas; los hallazgos se documentan en el informe de EA4.
-
-[Consultar evidencias de ejecución](04_Proyecto_Integrador/evidencias/)
 
 ## Información académica
 
