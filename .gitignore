@@ -1,0 +1,25 @@
+# Archivos temporales de Windows
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# Archivos temporales de macOS
+.DS_Store
+
+# Archivos temporales de Microsoft Office
+~$*.docx
+~$*.xlsx
+~$*.pptx
+
+# Archivos de configuración local
+.vscode/
+.idea/
+
+# Archivos temporales
+*.tmp
+*.log
+
+# Credenciales y variables de entorno
+.env
+.env.*
+!.env.example
